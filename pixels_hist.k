@@ -1,7 +1,7 @@
 namespace pixels_hist;
 
 import std;
-import .internal.core;
+import .internal.pixels_hist_core;
 
 struct HistSummary {
     ok:           bool = false,
@@ -38,7 +38,7 @@ fn count_tones(pixels: const i64[:], bins: i64) -> HistSummary {
         }
         if v < mn { mn = v; }
         if v > mx { mx = v; }
-        let b = core::bucket_for(v, bins);
+        let b = pixels_hist_core::bucket_for(v, bins);
         counts[b] += 1;
     }
     var peak_b: i64 = 0;

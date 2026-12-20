@@ -1,4 +1,4 @@
-namespace core;
+namespace pixels_hist_core;
 
 import std;
 
