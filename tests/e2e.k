@@ -13,5 +13,16 @@ fn main() {
     let single: i64[1] = [128];
     let r2 = pixels_hist::count_tones(single[..], 2);
     assert(r2.ok && r2.peak_bucket == 1 && r2.total_pixels == 1);
+    assert(pixels_hist::hist_diagnostic(0) == "ok");
+    assert(pixels_hist::hist_diagnostic(1) == "empty_pixel_buffer");
+    assert(pixels_hist::hist_diagnostic(2) == "invalid_bin_count");
+    assert(pixels_hist::hist_diagnostic(3) == "pixel_tone_out_of_range");
+    assert(pixels_hist::hist_diagnostic(99) == "unknown_error");
+    let cov_emp: i64[0] = [];
+    let cov_e1 = pixels_hist::count_tones(cov_emp[..], 4);
+    assert(!cov_e1.ok && cov_e1.rc == 1);
+    let cov_bad: i64[2] = [10, 300];
+    let cov_e3 = pixels_hist::count_tones(cov_bad[..], 4);
+    assert(!cov_e3.ok && cov_e3.rc == 3);
     print("E2E OK");
 }

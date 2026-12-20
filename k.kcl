@@ -1,6 +1,6 @@
 package {
     name = "pixels_hist"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1429 K 色调直方图 (图形与媒体 / 图像处理)"
