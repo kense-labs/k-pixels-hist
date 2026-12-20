@@ -1,0 +1,9 @@
+namespace core;
+
+import std;
+
+fn bucket_for(v: i64, bins: i64) -> i64 {
+    let b = (v * bins) / 256;
+    if b >= bins { return bins - 1; }
+    return b;
+}
