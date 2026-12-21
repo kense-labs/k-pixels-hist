@@ -13,7 +13,7 @@ struct HistSummary {
     peak_count:   i64  = 0,
 }
 
-fn hist_diagnostic(rc: i64) -> const u8[:] {
+inline fn hist_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_pixel_buffer"; }
     if rc == 2 { return "invalid_bin_count"; }
@@ -21,7 +21,7 @@ fn hist_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn count_tones(pixels: const i64[:], bins: i64) -> HistSummary {
+inline fn count_tones(pixels: const i64[:], bins: i64) -> HistSummary {
     if pixels.len == 0 {
         return HistSummary { ok: false, rc: 1, .. };
     }
@@ -39,7 +39,7 @@ fn count_tones(pixels: const i64[:], bins: i64) -> HistSummary {
         if v < mn { mn = v; }
         if v > mx { mx = v; }
         let b = pixels_hist_core::bucket_for(v, bins);
-        counts[b] += 1;
+        counts[b & 15] += 1;
     }
     var peak_b: i64 = 0;
     var peak_c: i64 = 0;
